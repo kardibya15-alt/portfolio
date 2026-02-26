@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dibya Krishna Kar | IoT & Embedded Systems Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#00f0ff',
+                        secondary: '#7000ff',
+                        accent: '#ff006e',
+                        dark: '#0a0a0f',
+                        darker: '#050508',
+                        surface: '#12121a',
+                    },
+                    animation: {
+                        'gradient': 'gradient 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                    },
+                    keyframes: {
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0f;
+            color: #ffffff;
+            cursor: none;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #00f0ff;
+            box-shadow: 0 0 20px #00f0ff;
+        }
+        
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(0, 240, 255, 0.3);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        
+        .cursor-outline.hover {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(0, 240, 255, 0.1);
+            border-color: #00f0ff;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(18, 18, 26, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.1);
+        }
+
+        /* Text Gradient */
+        .text-gradient {
+            background: linear-gradient(135deg, #00f0ff 0%, #7000ff 50%, #ff006e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradient 8s ease infinite;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Neon Glow */
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3), 0 0 40px rgba(0, 240, 255, 0.1);
+        }
+
+        /* Skill Tag */
+        .skill-tag {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 240, 255, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        /* Timeline */
+        .timeline-line {
+            background: linear-gradient(to bottom, #00f0ff, #7000ff, transparent);
+        }
+
+        /* Profile Frame Styles */
+        .profile-container {
+            position: relative;
+            width: 320px;
+            height: 400px;
+        }
+
+        .profile-oval-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            overflow: hidden;
+            border: 3px solid transparent;
+            background: linear-gradient(#0a0a0f, #0a0a0f) padding-box,
+                        linear-gradient(135deg, #00f0ff, #7000ff, #ff006e) border-box;
+            box-shadow: 
+                0 0 60px rgba(0, 240, 255, 0.2),
+                inset 0 0 60px rgba(0, 240, 255, 0.1);
+            animation: morphFrame 8s ease-in-out infinite;
+        }
+
+        .profile-oval-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .profile-oval-frame:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Animated border glow */
+        .profile-glow {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            background: linear-gradient(135deg, #00f0ff, #7000ff, #ff006e, #00f0ff);
+            background-size: 300% 300%;
+            animation: gradientRotate 4s linear infinite;
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(20px);
+        }
+
+        /* Orbiting elements */
+        .orbit-ring {
+            position: absolute;
+            inset: -30px;
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: spin-slow 20s linear infinite;
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #00f0ff;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #00f0ff;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbit-ring-2 {
+            position: absolute;
+            inset: -50px;
+            border: 1px solid rgba(112, 0, 255, 0.1);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: spin-slow 25s linear infinite reverse;
+        }
+
+        .orbit-dot-2 {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #7000ff;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #7000ff;
+            bottom: 0;
+            left: 50%;
+            transform: translate(-50%, 50%);
+        }
+
+        @keyframes morphFrame {
+            0%, 100% {
+                border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            }
+            25% {
+                border-radius: 45% 55% 55% 45% / 55% 55% 45% 45%;
+            }
+            50% {
+                border-radius: 55% 45% 45% 55% / 45% 45% 55% 55%;
+            }
+            75% {
+                border-radius: 48% 52% 52% 48% / 52% 52% 48% 48%;
+            }
+        }
+
+        @keyframes gradientRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating animation for profile */
+        .profile-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Hide default cursor on interactive elements */
+        a, button, input, textarea {
+            cursor: none;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .profile-container {
+                width: 240px;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-primary selection:text-dark">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="font-display font-bold text-2xl tracking-tighter text-gradient">DK.</a>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-sm font-medium text-gray-400 hover:text-primary transition-colors">About</a>
+                    <a href="#skills" class="text-sm font-medium text-gray-400 hover:text-primary transition-colors">Skills</a>
+                    <a href="#projects" class="text-sm font-medium text-gray-400 hover:text-primary transition-colors">Projects</a>
+                    <a href="#experience" class="text-sm font-medium text-gray-400 hover:text-primary transition-colors">Experience</a>
+                    <a href="#contact" class="px-6 py-2 rounded-full border border-primary/30 text-primary hover:bg-primary/10 transition-all text-sm font-medium">Contact</a>
+                </div>
+
+                <button class="md:hidden text-white" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/5">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#about" class="block text-gray-400 hover:text-primary">About</a>
+                <a href="#skills" class="block text-gray-400 hover:text-primary">Skills</a>
+                <a href="#projects" class="block text-gray-400 hover:text-primary">Projects</a>
+                <a href="#experience" class="block text-gray-400 hover:text-primary">Experience</a>
+                <a href="#contact" class="block text-primary">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center grid-bg overflow-hidden pt-20">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="reveal active text-center lg:text-left order-2 lg:order-1">
+                    <p class="text-primary font-mono text-sm tracking-widest mb-4 uppercase">IoT & Embedded Systems Engineer</p>
+                    <h1 class="font-display font-bold text-5xl md:text-7xl lg:text-8xl mb-6 leading-tight">
+                        Dibya Krishna<br>
+                        <span class="text-gradient">Kar</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto lg:mx-0 mb-12 font-light">
+                        Bridging the physical and digital worlds through intelligent automation, embedded systems, and IoT innovation.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
+                        <a href="#projects" class="group relative px-8 py-4 bg-primary text-dark font-bold rounded-full overflow-hidden transition-all hover:scale-105">
+                            <span class="relative z-10">View Projects</span>
+                            <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                        </a>
+                        <a href="#contact" class="px-8 py-4 border border-white/20 rounded-full font-medium hover:bg-white/5 transition-all hover:border-primary/50">
+                            Get in Touch
+                        </a>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="flex gap-4 mt-8 justify-center lg:justify-start">
+                        <a href="https://linkedin.com/in/dibyakrishna" target="_blank" class="p-3 rounded-full glass hover:bg-primary/20 transition-all">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://github.com/divyakrishna43" target="_blank" class="p-3 rounded-full glass hover:bg-primary/20 transition-all">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </a>
+                        <a href="mailto:divyakrishnakar43@gmail.com" class="p-3 rounded-full glass hover:bg-primary/20 transition-all">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content - Profile Picture -->
+                <div class="reveal active flex justify-center lg:justify-end order-1 lg:order-2">
+                    <div class="profile-container profile-float">
+                        <!-- Glow Effect -->
+                        <div class="profile-glow"></div>
+                        
+                        <!-- Orbiting Rings -->
+                        <div class="orbit-ring">
+                            <div class="orbit-dot"></div>
+                        </div>
+                        <div class="orbit-ring-2">
+                            <div class="orbit-dot-2"></div>
+                        </div>
+                        
+                        <!-- Main Oval Frame -->
+                        <div class="profile-oval-frame">
+                            <img src="profile.jpg" alt="Dibya Krishna Kar" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop&crop=face'">
+                        </div>
+
+                        <!-- Decorative Elements -->
+                        <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/20 rounded-full blur-xl"></div>
+                        <div class="absolute -top-4 -left-4 w-16 h-16 bg-secondary/20 rounded-full blur-xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-gray-500"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="font-display font-bold text-4xl md:text-5xl mb-6">
+                        Engineering the <span class="text-gradient">Future</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                        Pursuing B.Tech in Electronics and Communication Engineering with IoT specialization at Lovely Professional University. I thrive on turning theoretical concepts into tangible automation solutions, blending academic excellence with real-world prototyping.
+                    </p>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        My expertise spans from PLC programming and ladder logic to developing sophisticated IoT solutions using Raspberry Pi and ESP32. I'm passionate about creating intelligent systems that optimize efficiency and enhance daily life.
+                    </p>
+                    
+                    <div class="flex gap-4">
+                        <a href="https://linkedin.com/in/dibyakrishna" target="_blank" class="p-3 rounded-full glass hover:bg-primary/20 transition-all">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://github.com/divyakrishna43" target="_blank" class="p-3 rounded-full glass hover:bg-primary/20 transition-all">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </a>
+                        <a href="mailto:divyakrishnakar43@gmail.com" class="p-3 rounded-full glass hover:bg-primary/20 transition-all">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="reveal relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-3xl blur-2xl"></div>
+                    <div class="relative glass-card rounded-3xl p-8 md:p-12">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="text-center p-6 rounded-2xl bg-white/5">
+                                <p class="text-4xl font-display font-bold text-primary mb-2">7.6</p>
+                                <p class="text-sm text-gray-400">CGPA</p>
+                            </div>
+                            <div class="text-center p-6 rounded-2xl bg-white/5">
+                                <p class="text-4xl font-display font-bold text-secondary mb-2">3</p>
+                                <p class="text-sm text-gray-400">Projects</p>
+                            </div>
+                            <div class="text-center p-6 rounded-2xl bg-white/5">
+                                <p class="text-4xl font-display font-bold text-accent mb-2">5</p>
+                                <p class="text-sm text-gray-400">Certificates</p>
+                            </div>
+                            <div class="text-center p-6 rounded-2xl bg-white/5">
+                                <p class="text-4xl font-display font-bold text-primary mb-2">2</p>
+                                <p class="text-sm text-gray-400">Workshops</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0 grid-bg opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display font-bold text-4xl md:text-5xl mb-4">Technical <span class="text-gradient">Arsenal</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Mastering the tools and technologies that power the connected world</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Languages -->
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="p-3 rounded-lg bg-primary/10 text-primary">
+                            <i data-lucide="code-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl">Languages</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">Python</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">MicroPython</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">C</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">Java</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">Embedded C</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">HTML</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">CSS</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">SQL</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">Ladder Diagram</span>
+                    </div>
+                </div>
+
+                <!-- Frameworks -->
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="p-3 rounded-lg bg-secondary/10 text-secondary">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl">Frameworks & IDEs</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">Arduino IDE</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">Thonny</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">Proteus</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">Comsol</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">LogixPro</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">Wokwi</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">PiSpice</span>
+                    </div>
+                </div>
+
+                <!-- Platforms -->
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="p-3 rounded-lg bg-accent/10 text-accent">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl">Platforms & Tools</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">Raspberry Pi OS</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">Blynk IoT</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">ThingSpeak</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">VS Code</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm">GitHub</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soft Skills -->
+            <div class="mt-12 glass-card rounded-2xl p-8 reveal">
+                <h3 class="font-display font-bold text-xl mb-6 text-center">Soft Skills</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="px-6 py-3 rounded-full border border-white/10 hover:border-primary/50 transition-all">Communication</span>
+                    <span class="px-6 py-3 rounded-full border border-white/10 hover:border-primary/50 transition-all">Presentation Skills</span>
+                    <span class="px-6 py-3 rounded-full border border-white/10 hover:border-primary/50 transition-all">Decision Making</span>
+                    <span class="px-6 py-3 rounded-full border border-white/10 hover:border-primary/50 transition-all">Teamwork</span>
+                    <span class="px-6 py-3 rounded-full border border-white/10 hover:border-primary/50 transition-all">Adaptability</span>
+                    <span class="px-6 py-3 rounded-full border border-white/10 hover:border-primary/50 transition-all">Problem Solving</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display font-bold text-4xl md:text-5xl mb-4">Featured <span class="text-gradient">Projects</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Innovative solutions in automation and IoT</p>
+            </div>
+
+            <div class="space-y-12">
+                <!-- Project 1 -->
+                <div class="project-image-container">
+    <img src="project1-climate-automation.jpg" alt="Climate Control Home Automation" class="project-image" onerror="this.src='https://kimi-web-img.moonshot.cn/img/ars.els-cdn.com/bf4b4c903eb8242cb272b2c63fcb0e14fd67ae1d.jpg'">
+    <div class="project-image-overlay"></div>
+</div>
+                            <h3 class="font-display font-bold text-2xl md:text-3xl mb-4 group-hover:text-primary transition-colors">
+                                Climate Control Home Automation
+                            </h3>
+                            <p class="text-gray-400 mb-6 leading-relaxed">
+                                A comprehensive smart home system integrating multiple sensors for climate monitoring and safety. Features ultrasonic person detection with servo-controlled automated doors, real-time DHT11 environmental sensing, and Blynk IoT platform integration for remote monitoring.
+                            </p>
+                            <ul class="space-y-2 mb-6 text-sm text-gray-500">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i>
+                                    Real-time temperature & humidity monitoring
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i>
+                                    Automated door control with ultrasonic sensors
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i>
+                                    16x2 LCD display integration
+                                </li>
+                            </ul>
+                            <div class="flex gap-3">
+                                <span class="text-xs px-3 py-1 rounded-full bg-white/5">Python</span>
+                                <span class="text-xs px-3 py-1 rounded-full bg-white/5">Blynk IoT</span>
+                                <span class="text-xs px-3 py-1 rounded-full bg-white/5">Embedded C</span>
+                            </div>
+                        </div>
+                        <div class="relative h-64 md:h-auto bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center">
+                            <i data-lucide="home" class="w-32 h-32 text-primary/20 group-hover:scale-110 transition-transform duration-500"></i>
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-image-container order-2 md:order-1">
+    <img src="project2-esp32-automation.jpg" alt="ESP32 Home Automation" class="project-image" onerror="this.src='https://kimi-web-img.moonshot.cn/img/electricdiylab.com/14ae21a4b749aa9a682f3ffcfd6a65d72d8b3fbf.png'">
+    <div class="project-image-overlay"></div>
+</div>
+                        <div class="p-8 md:p-12 flex flex-col justify-center order-1 md:order-2">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-secondary/10 text-secondary text-xs font-mono">ESP32</span>
+                                <span class="px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-mono">MQTT</span>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl md:text-3xl mb-4 group-hover:text-secondary transition-colors">
+                                ESP32 Home Automation System
+                            </h3>
+                            <p class="text-gray-400 mb-6 leading-relaxed">
+                                Advanced home automation leveraging ESP32 microcontroller with relay modules and multiple IoT protocols. Enables AC bulb switching control with real-time monitoring via Blynk, MQTT, and custom web server interfaces.
+                            </p>
+                            <ul class="space-y-2 mb-6 text-sm text-gray-500">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-secondary"></i>
+                                    Multi-protocol IoT communication
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-secondary"></i>
+                                    Relay-based AC appliance control
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-secondary"></i>
+                                    Custom web server implementation
+                                </li>
+                            </ul>
+                            <div class="flex gap-3">
+                                <span class="text-xs px-3 py-1 rounded-full bg-white/5">C++</span>
+                                <span class="text-xs px-3 py-1 rounded-full bg-white/5">MQTT</span>
+                                <span class="text-xs px-3 py-1 rounded-full bg-white/5">Web Server</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-image-container">
+    <img src="project3-obstacle-robot.jpg" alt="Obstacle Avoiding Robot" class="project-image" onerror="this.src='https://kimi-web-img.moonshot.cn/img/circuitdigest.com/a05c28174e5869ea55fe72552ecb4a6343a60847.jpg'">
+    <div class="project-image-overlay"></div>
+</div>
+                            <h3 class="font-display font-bold text-2xl md:text-3xl mb-4 group-hover:text-accent transition-colors">
+                                Obstacle Avoiding Robot
+                            </h3>
+                            <p class="text-gray-400 mb-6 leading-relaxed">
+                                Autonomous robotics project featuring Arduino UNO R3 with ultrasonic sensors for real-time environment detection. Implements dynamic path selection algorithms with servo-controlled sensor scanning and precise DC motor control via L293D driver.
+                            </p>
+                            <ul class="space-y-2 mb-6 text-sm text-gray-500">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                                    Real-time obstacle detection & avoidance
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                                    Dynamic servo scanning mechanism
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                                    Precision motor control algorithms
+                                </li>
+                            </ul>
+                            <div class="flex gap-3">
+                                <span class="text-xs px-3 py-1 rounded-full bg-white/5">Embedded C</span>
+                                <span class="text-xs px-3 py-1 rounded-full bg-white/5">Arduino</span>
+                                <span class="text-xs px-3 py-1 rounded-full bg-white/5">Sensors</span>
+                            </div>
+                        </div>
+                        <div class="relative h-64 md:h-auto bg-gradient-to-br from-accent/10 to-primary/10 flex items-center justify-center">
+                            <i data-lucide="bot" class="w-32 h-32 text-accent/20 group-hover:scale-110 transition-transform duration-500"></i>
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Training -->
+    <section id="experience" class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0 grid-bg opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display font-bold text-4xl md:text-5xl mb-4">Experience & <span class="text-gradient">Education</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Training -->
+                <div class="reveal">
+                    <h3 class="font-display font-bold text-2xl mb-8 flex items-center gap-3">
+                        <i data-lucide="briefcase" class="w-6 h-6 text-primary"></i>
+                        Professional Training
+                    </h3>
+                    <div class="relative pl-8 border-l border-white/10 space-y-8">
+                        <div class="relative">
+                            <div class="absolute -left-[37px] w-4 h-4 rounded-full bg-primary neon-glow"></div>
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg">AutomateX: Mastering PLCs</h4>
+                                    <span class="text-xs text-primary font-mono">Jun'25–Jul'25</span>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-3">Industrial Automation Training</p>
+                                <ul class="text-sm text-gray-500 space-y-1">
+                                    <li>• Allen Bradley & Twido Suite platforms</li>
+                                    <li>• Ladder logic programming & simulation</li>
+                                    <li>• I/O modules, timers, counters configuration</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="reveal">
+                    <h3 class="font-display font-bold text-2xl mb-8 flex items-center gap-3">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 text-secondary"></i>
+                        Education
+                    </h3>
+                    <div class="relative pl-8 border-l border-white/10 space-y-8">
+                        <div class="relative">
+                            <div class="absolute -left-[37px] w-4 h-4 rounded-full bg-secondary"></div>
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg">Lovely Professional University</h4>
+                                    <span class="text-xs text-secondary font-mono">2023–Present</span>
+                                </div>
+                                <p class="text-gray-400 text-sm">B.Tech ECE – Internet of Things</p>
+                                <p class="text-primary font-mono text-sm mt-2">CGPA: 7.6</p>
+                            </div>
+                        </div>
+                        
+                        <div class="relative">
+                            <div class="absolute -left-[37px] w-4 h-4 rounded-full bg-white/20"></div>
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg">Mother's Public School</h4>
+                                    <span class="text-xs text-gray-500 font-mono">2022</span>
+                                </div>
+                                <p class="text-gray-400 text-sm">Intermediate (PCM)</p>
+                                <p class="text-secondary font-mono text-sm mt-2">85%</p>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-[37px] w-4 h-4 rounded-full bg-white/20"></div>
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg">D.A.V Public School</h4>
+                                    <span class="text-xs text-gray-500 font-mono">2020</span>
+                                </div>
+                                <p class="text-gray-400 text-sm">Matriculation</p>
+                                <p class="text-accent font-mono text-sm mt-2">94%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates -->
+            <div class="mt-16 reveal">
+                <h3 class="font-display font-bold text-2xl mb-8 text-center">Certificates</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card rounded-xl p-6 text-center hover:border-primary/30 transition-all">
+                        <i data-lucide="award" class="w-8 h-8 text-primary mx-auto mb-3"></i>
+                        <p class="text-sm font-medium">Mastering Arduino Automation</p>
+                        <p class="text-xs text-gray-500 mt-1">Udemy</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 text-center hover:border-secondary/30 transition-all">
+                        <i data-lucide="award" class="w-8 h-8 text-secondary mx-auto mb-3"></i>
+                        <p class="text-sm font-medium">Short Term Course on IoT</p>
+                        <p class="text-xs text-gray-500 mt-1">LPU</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 text-center hover:border-accent/30 transition-all">
+                        <i data-lucide="trophy" class="w-8 h-8 text-accent mx-auto mb-3"></i>
+                        <p class="text-sm font-medium">LPU Hackathon</p>
+                        <p class="text-xs text-gray-500 mt-1">LPU SEEE</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 text-center hover:border-primary/30 transition-all">
+                        <i data-lucide="award" class="w-8 h-8 text-primary mx-auto mb-3"></i>
+                        <p class="text-sm font-medium">Machine Learning A-Z</p>
+                        <p class="text-xs text-gray-500 mt-1">Udemy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal">
+            <h2 class="font-display font-bold text-4xl md:text-6xl mb-6">Let's Build Something <span class="text-gradient">Amazing</span></h2>
+            <p class="text-gray-400 text-lg mb-12">Open for collaborations, internships, and innovative projects in IoT and automation.</p>
+            
+            <div class="glass-card rounded-3xl p-8 md:p-12 max-w-2xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <a href="mailto:divyakrishnakar43@gmail.com" class="flex items-center justify-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-primary/10 transition-all group">
+                        <i data-lucide="mail" class="w-5 h-5 text-primary group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm">divyakrishnakar43@gmail.com</span>
+                    </a>
+                    <a href="tel:+917904725930" class="flex items-center justify-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-secondary/10 transition-all group">
+                        <i data-lucide="phone" class="w-5 h-5 text-secondary group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm">+91 79047 25930</span>
+                    </a>
+                </div>
+                
+                <div class="flex justify-center gap-4">
+                    <a href="https://linkedin.com/in/dibyakrishna" target="_blank" class="px-6 py-3 rounded-full border border-white/10 hover:border-primary hover:bg-primary/10 transition-all flex items-center gap-2">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/divyakrishna43" target="_blank" class="px-6 py-3 rounded-full border border-white/10 hover:border-secondary hover:bg-secondary/10 transition-all flex items-center gap-2">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/5 text-center text-gray-600 text-sm">
+        <p>© 2025 Dibya Krishna Kar. Crafted with precision & passion.</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Hover effect for cursor
+        const interactiveElements = document.querySelectorAll('a, button, .glass-card');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.classList.add('hover');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.classList.remove('hover');
+            });
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.grid-bg');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
